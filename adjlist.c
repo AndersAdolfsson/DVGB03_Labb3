@@ -230,8 +230,14 @@ void remove_all_edges_from(pnode G, char name)
 // node_cardinality: returns the number of nodes in G
 int node_cardinality(pnode G)
 {
-	// TODO
-	return 0;
+	int counter = 0;
+	
+	while(G != NULL)
+	{
+		counter++;
+		G = G->next_node;
+	}
+	return counter;
 }
 // name_to_pos: returns position of node with name c, -1 if not found
 int name_to_pos(pnode G, char c)

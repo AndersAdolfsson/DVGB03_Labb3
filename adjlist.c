@@ -193,7 +193,14 @@ void add_edge(pnode G, char from, char to, double weight)
 // _find_edge: finds edge in edge-list
 bool _find_edge(pedge E, char to)
 {
-	// TODO
+	while(E != NULL)
+	{
+		if(E->to == to)
+		{
+			return true;
+		}
+		E = E->next_edge;
+	}
 	return false;
 }
 // find_edge: returns true if edge between from and to exists, false otherwise

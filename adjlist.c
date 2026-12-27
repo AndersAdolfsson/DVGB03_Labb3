@@ -240,15 +240,28 @@ int edge_cardinality(pnode G)
 //              source node
 int _self_loops(pedge E, char src)
 {
-	// TODO
-	return 0;
+	int counter = 0;
+	while(E != NULL)
+	{
+		if(E->to == src)
+		{
+			counter++;
+		}
+		E = E->next_edge;
+	}
+	return counter;
 }
 // self_loops: counts the number of self-loops, i.e. edges to and from
 //             the same node
 int self_loops(pnode G)
 {
-	// TODO
-	return 0;
+	int counter = 0;
+	while(G != NULL)
+	{
+		counter += _self_loops(G->edges, G->name);
+		G = G->next_node;
+	}
+	return counter;
 }
 // _rem_edge: removes edge from edge-list
 pedge _rem_edge(pedge E, char to)

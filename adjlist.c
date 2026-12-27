@@ -206,8 +206,13 @@ bool _find_edge(pedge E, char to)
 // find_edge: returns true if edge between from and to exists, false otherwise
 bool find_edge(pnode G, char from, char to)
 {
-	// TODO
-	return false;
+	pnode start = get_node(G, from);
+	if(start == NULL)
+	{
+		return false;
+	}
+	return _find_edge(start->edges, to);
+
 }
 // _edge_cardinality: returns the number of edges from one node
 int _edge_cardinality(pedge E)

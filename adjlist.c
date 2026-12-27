@@ -83,7 +83,21 @@ pnode node_cons(pnode first, pnode second)
 //           in graph, nothing is done
 pnode add_node(pnode G, char nname)
 {
-	// TODO
+	if(G == NULL)
+	{
+		pnode ny = create_node(nname);
+		return ny;
+	}
+	if(nname < G->name)
+	{
+		pnode ny = create_node(nname);
+		ny->next_node = G;
+		return ny;
+	}
+	if(nname > G->name)
+	{
+		G->next_node = add_node(G->next_node, nname);
+	}
 	return G;
 }
 // rem_node: removes node with name name from adjacency list G
@@ -96,8 +110,15 @@ pnode rem_node(pnode G, char name)
 // get_node: returns pointer to node with name name from adjacency list G
 pnode get_node(pnode G, char name)
 {
-	// TODO
-	return G;
+	while(G != NULL)
+	{
+		if(G->name == name)
+		{
+			return G;
+		}
+		G = G->next_node;
+	}
+	return NULL;
 }
 // get_node: returns true if node with name name exists in adjacency list G
 //           false otherwise
@@ -184,13 +205,24 @@ bool find_edge(pnode G, char from, char to)
 // _edge_cardinality: returns the number of edges from one node
 int _edge_cardinality(pedge E)
 {
-	// TODO
-	return 0;
+	int counter = 0;
+	while(E != NULL)
+	{
+		counter++;
+		E = E->next_edge;
+	}
+	return counter;
 }
 // edge_cardinality: returns the total number of edges in G
 int edge_cardinality(pnode G)
 {
-	return 0;
+	int counter = 0;
+	while(G != NULL)
+	{
+		counter += _edge_cardinality(G->edges);
+		G = G->next_node;
+	}
+	return counter;
 }
 // _self_loops: returns the number of edges going back to
 //              source node

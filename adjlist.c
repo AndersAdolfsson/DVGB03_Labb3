@@ -104,7 +104,35 @@ pnode add_node(pnode G, char nname)
 //           if node does not exist, nothing happens
 pnode rem_node(pnode G, char name)
 {
-	// TODO
+	if(G == NULL)
+	{
+		return NULL;
+	}
+
+	remove_all_edges_to(G, name);
+	remove_all_edges_from(G, name);
+
+	pnode target = get_node(G, name);
+
+	if(target == NULL)
+	{
+		return G;
+	}
+	if(target == G)
+	{
+		G = target->next_node;
+	}
+	else
+	{
+		pnode prev = G;
+
+		while(prev->next_node != target)
+		{
+			prev = prev->next_node;
+		}
+		prev->next_node = target->next_node;
+	}
+	free(target);
 	return G;
 }
 // get_node: returns pointer to node with name name from adjacency list G
@@ -364,17 +392,44 @@ int node_cardinality(pnode G)
 // name_to_pos: returns position of node with name c, -1 if not found
 int name_to_pos(pnode G, char c)
 {
-	// TODO
+	int pos = 0;
+	while(G != NULL)
+	{
+		if(G->name == c)
+		{
+			return pos;
+		}
+		pos++;
+		G = G->next_node;
+	}
+
 	return -1;
 }
 // pos_to_name: returns name of node at position pos in G
 char pos_to_name(pnode G, int pos)
 {
-	// TODO
+	int counter = 0;
+	while(G != NULL)
+	{
+		if(counter == pos)
+		{
+			return G->name;
+		}
+		counter++;
+		G = G->next_node;
+	}
 	return '-';
 }
 // list_to_pos: creates adjacency matrix from adjacency list
 void list_to_matrix(pnode G, double matrix[MAXNODES][MAXNODES])
 {
-	// TODO
+	pnode current = G;
+	int row = 0;
+
+	while(current != NULL)
+	{
+
+		current = current->next_node;
+		row++;
+	}
 }

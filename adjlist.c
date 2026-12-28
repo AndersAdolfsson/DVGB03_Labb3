@@ -210,7 +210,14 @@ pedge _add_edge(pedge E, char to, double weight)
 void add_edge(pnode G, char from, char to, double weight)
 {
 	pnode start = get_node(G, from);
-	
+
+	if(start == NULL || get_node(G, to) == NULL)
+	{
+		return;
+	}
+
+	start->edges = _add_edge(start->edges, to, weight);
+
 }
 // _find_edge: finds edge in edge-list
 bool _find_edge(pedge E, char to)

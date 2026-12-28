@@ -325,12 +325,29 @@ void rem_edge(pnode G, char from, char to)
 // remove_all_edges_to: removes all edges going towards node with name name
 void remove_all_edges_to(pnode G, char name)
 {
-	// TODO
+	while(G != NULL)
+	{
+		G->edges = _rem_edge(G->edges, name);
+		G = G->next_node;
+	}
 }
 // remove_all_edges_from: removes all edges from node with name name
 void remove_all_edges_from(pnode G, char name)
 {
-	// TODO
+	pnode start = get_node(G, name);
+
+	if(start == NULL)
+	{
+		return;
+	}
+
+	while(start->edges != NULL)
+	{
+		pedge temp = start->edges;
+		start->edges = start->edges->next_edge;
+		free(temp);
+	}
+
 }
 // node_cardinality: returns the number of nodes in G
 int node_cardinality(pnode G)

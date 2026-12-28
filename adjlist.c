@@ -295,13 +295,32 @@ int self_loops(pnode G)
 // _rem_edge: removes edge from edge-list
 pedge _rem_edge(pedge E, char to)
 {
-	// TODO
+	if(E == NULL)
+	{
+		return NULL;
+	}
+
+	if(E->to == to)
+	{
+		pedge temp = E->next_edge;
+		free(E);
+		return temp;
+	}
+
+	E->next_edge = _rem_edge(E->next_edge, to);
 	return E;
 }
 // rem_edge: removes edge from G
 void rem_edge(pnode G, char from, char to)
 {
-	// TODO
+	pnode start = get_node(G, from);
+
+	if(start == NULL)
+	{
+		return;
+	}
+
+	start->edges = _rem_edge(start->edges, to);
 }
 // remove_all_edges_to: removes all edges going towards node with name name
 void remove_all_edges_to(pnode G, char name)

@@ -175,20 +175,42 @@ pedge edge_cons(pedge first, pedge second)
 // upd_edge: updates edge E to new weight
 pedge upd_edge(pedge E, double weight)
 {
-	// TODO
+	if(E == NULL)
+	{
+		return E;
+	}
+	E->weight = weight;
 	return E;
 }
 // _add_edge: creates and connects new edge to edge-list
 pedge _add_edge(pedge E, char to, double weight)
 {
-	// TODO
+	if(E == NULL)
+	{
+		return create_edge(to, weight);
+	}
+	if(to < E->to)
+	{
+		pedge new = create_edge(to, weight);
+		new->next_edge = E;
+		return new;
+	}
+	else if(E->to == to)
+	{
+		return upd_edge(E, weight);
+	}
+	else if(to > E->to)
+	{
+		E->next_edge = _add_edge(E->next_edge, to, weight);
+	}
 	return E;
 }
 // add_edge: adds an edge to G by finding correct start node
 //           and then calling _add_edge to create new edge
 void add_edge(pnode G, char from, char to, double weight)
 {
-	// TODO
+	pnode start = get_node(G, from);
+	
 }
 // _find_edge: finds edge in edge-list
 bool _find_edge(pedge E, char to)

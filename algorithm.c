@@ -26,6 +26,28 @@ static int Q_find_min_index(queue Q, int size)
 	return index;
 }
 
+static int Q_add_graph(queue Q, pnode G)
+{
+	int i = 0;
+	for (pnode node = G; !is_empty(node); node = get_next(node))
+	{
+        i = Q_insert(Q, node, i);
+    }
+
+	return i;
+}
+
+static void copy_results(pnode G, double *d, char *e)
+{
+	int i = 0;
+	for (pnode node = G; !is_empty(node); node = get_next(node))
+	{
+        d[i] = get_d(node);
+		e[i] = get_pi(node);
+		i++;
+    }
+}
+
 //--------------------------------------------------------------------------
 // init single source, relax and min are to be used by algorithms
 //--------------------------------------------------------------------------
@@ -94,7 +116,22 @@ bool Q_exists(queue Q, int qsize, char name)
 //--------------------------------------------------------------------------
 void dijkstra(pnode G, char s, double *d, char *e)
 {
-	// TODO
+	pnode Q[MAXNODES];
+	init_single_source(G, s);
+	int size = Q_add_graph(Q, G);
+
+	while(!Q_is_empty(Q, size))
+	{
+		pnode u = Q_extract_min(Q, size);
+		size--;
+		for(pedge edge = u->edges; !edge_empty(edge); edge = get_next_edge(edge))
+		{
+			pnode v = get_node(G, get_to(edge));
+			relax(u, v, get_weight(edge));
+		}
+	}
+
+	copy_results(G, d, e);
 }
 //--------------------------------------------------------------------------
 // Prim's algorithm - Minimum Spanning Tree generator

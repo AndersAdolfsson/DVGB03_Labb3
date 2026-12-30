@@ -11,6 +11,22 @@ bool Q_exists(queue Q, int qsize, char name);
 int name_to_pos(pnode G, char c);
 void list_to_matrix(pnode G, double matrix[MAXNODES][MAXNODES]);
 //--------------------------------------------------------------------------
+// private
+//--------------------------------------------------------------------------
+static int Q_find_min_index(queue Q, int size)
+{
+	// precondition: size > 0
+	int index = 0;
+	for(int i = 1; i<size; i++)
+	{
+		if(Q[i]->d < Q[index]->d)
+			index = i;
+	}
+
+	return index;
+}
+
+//--------------------------------------------------------------------------
 // init single source, relax and min are to be used by algorithms
 //--------------------------------------------------------------------------
 void init_single_source(pnode G, char s)
@@ -39,22 +55,35 @@ double min(double a, double b)
 //--------------------------------------------------------------------------
 int Q_insert(queue Q, pnode u, int index)
 {
-	// TODO
-	return 0;
+	Q[index] = u;
+	return index + 1;
 }
 int Q_is_empty(queue Q, int size)
 {
-	// TODO
-	return true;
+	return size == 0;
 }
+// Q_extract_min: removes and returns the node with the lowest d value
+// Precondition: size > 0
+// Caller is responsible for decrementing queue size
 pnode Q_extract_min(queue Q, int size)
 {
-	// TODO
-	return NULL;
+	const int min_index = Q_find_min_index(Q, size);
+	pnode tmp = Q[min_index];
+
+	for(int i=min_index; i<size-1; i++)
+	{
+		Q[i] = Q[i+1];
+	}
+
+	return tmp;
 }
 bool Q_exists(queue Q, int qsize, char name)
 {
-	// TODO
+	for(int i=0; i<qsize; i++)
+	{
+		if(Q[i]->name == name)
+			return true;
+	}
 	return false;
 }
 //--------------------------------------------------------------------------

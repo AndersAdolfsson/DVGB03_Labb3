@@ -212,5 +212,27 @@ void floyd(pnode G, double W[MAXNODES][MAXNODES])
 //--------------------------------------------------------------------------
 void warshall(pnode G, double W[MAXNODES][MAXNODES])
 {
-	// TODO
+	int size = node_cardinality(G);
+	list_to_matrix(G, W);
+
+	for(int i=0; i<size; i++)
+	{
+		W[i][i] = 1;
+	}
+
+	for(int k=0; k<size; k++)
+	{
+		for(int i=0; i<size; i++)
+		{
+			for(int j=0; j<size; j++)
+			{
+				if(W[i][j] == INFINITY)
+				{
+					W[i][j] = 0;
+				}
+
+				W[i][j] = W[i][j] || (W[i][k] && W[k][j]);
+			}
+		}
+	}
 }

@@ -183,7 +183,24 @@ void prim(pnode G, char start_node, double *d, char *e)
 //--------------------------------------------------------------------------
 void floyd(pnode G, double W[MAXNODES][MAXNODES])
 {
-	// TODO
+	int size = node_cardinality(G);
+	list_to_matrix(G, W);
+
+	for(int i=0; i<size; i++)
+	{
+		W[i][i] = 0;
+	}
+
+	for(int k=0; k<size; k++)
+	{
+		for(int i=0; i<size; i++)
+		{
+			for(int j=0; j<size; j++)
+			{
+				W[i][j] = min(W[i][j], W[i][k] + W[k][j]);
+			}
+		}
+	}
 }
 //--------------------------------------------------------------------------
 // Warshall's algorithm: returns matrix of closures, i.e. if paths exists

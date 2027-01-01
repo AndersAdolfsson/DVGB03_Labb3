@@ -48,6 +48,18 @@ static void copy_results(pnode G, double *d, char *e)
     }
 }
 
+static void prim_relax(pnode u, pnode v, double w, queue Q, int qsize)
+{
+	if(!Q_exists(Q, qsize, get_name(v)))
+		return;
+
+	if (get_d(v) > w)
+	{
+		set_d(v, w);
+		set_pi(v, get_name(u));
+	}
+}
+
 //--------------------------------------------------------------------------
 // init single source, relax and min are to be used by algorithms
 //--------------------------------------------------------------------------
@@ -142,7 +154,23 @@ void dijkstra(pnode G, char s, double *d, char *e)
 //--------------------------------------------------------------------------
 void prim(pnode G, char start_node, double *d, char *e)
 {
-	// TODO
+	pnode Q[MAXNODES];
+	init_single_source(G, start_node);
+	int size = Q_add_graph(Q, G);
+
+	while(!Q_is_empty(Q, size))
+	{
+		pnode u = Q_extract_min(Q, size);
+		size--;
+		for(pedge edge = u->edges; !edge_empty(edge); edge = get_next_edge(edge))
+		{
+			pnode v = get_node(G, get_to(edge));
+			prim_relax(u, v, get_weight(edge), Q, size);
+		}
+	}
+
+	set_d(get_node(G, start_node), INFINITY);
+	copy_results(G, d, e);
 }
 
 //--------------------------------------------------------------------------

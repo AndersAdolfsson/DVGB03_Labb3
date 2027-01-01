@@ -420,16 +420,33 @@ char pos_to_name(pnode G, int pos)
 	}
 	return '-';
 }
-// list_to_pos: creates adjacency matrix from adjacency list
+// list_to_matrix: creates adjacency matrix from adjacency list
 void list_to_matrix(pnode G, double matrix[MAXNODES][MAXNODES])
 {
 	pnode current = G;
-	int row = 0;
+    int row = 0;
 
-	while(current != NULL)
-	{
+    while(current != NULL)
+    {
+        pedge edge = get_edges(current);
+        int column = 0;
 
-		current = current->next_node;
-		row++;
-	}
+        for(pnode destination = G; destination != NULL; destination = get_next(destination))
+        {
+            if(edge && get_to(edge) == get_name(destination))
+            {
+                matrix[row][column] = get_weight(edge);
+                edge = get_next_edge(edge);
+            }
+            else
+			{
+				matrix[row][column] = INFINITY;
+			}
+
+            column++;
+        }
+
+        current = get_next(current);
+        row++;
+    }
 }
